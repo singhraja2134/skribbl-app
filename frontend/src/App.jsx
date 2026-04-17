@@ -4,8 +4,9 @@ import CanvasBoard from './components/CanvasBoard';
 import ChatBox from './components/ChatBox';
 import Leaderboard from './components/Leaderboard';
 
-// Replace URL if deploying outside localhost
-const socket = io('http://localhost:3000');
+// Dynamically connect to the backend server
+const SOCKET_URL = import.meta.env.VITE_BACKEND_URL || (import.meta.env.DEV ? 'http://localhost:3000' : 'https://skribbl-app-1.onrender.com');
+const socket = io(SOCKET_URL);
 
 function App() {
   const [view, setView] = useState('lobby');
